@@ -420,6 +420,15 @@ test('adds and completes a todo on the board', async ({page}) => {
   await expect(card.getByText('write tests')).toBeVisible();
   await card.getByRole('checkbox', {name: 'write tests'}).check();
   await expect(card.getByRole('checkbox', {name: 'write tests'})).toBeChecked();
+  const messages: string[] = [];
+  page.once('dialog', dialog => {
+    messages.push(dialog.message());
+    void dialog.dismiss();
+  });
+  await card.getByRole('button', {name: 'write tests 삭제'}).click();
+  expect(messages).toEqual(['"write tests" 할 일을 삭제할까요?']);
+  await expect(card.getByText('write tests')).toBeVisible();
+  page.once('dialog', dialog => void dialog.accept());
   await card.getByRole('button', {name: 'write tests 삭제'}).click();
   await expect(card.getByText('할 일을 추가하면 여기에 쌓인다.')).toBeVisible();
   await card.getByLabel('할 일 추가').fill('call @');

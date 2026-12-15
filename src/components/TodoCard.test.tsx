@@ -30,8 +30,20 @@ test('adds, completes, and removes a todo', () => {
   expect(screen.getByRole('checkbox', {name: 'write tests'})).toBeChecked();
   expect(screen.getByText('남은 0 · 전체 1')).toBeInTheDocument();
 
+  const confirm = jest.spyOn(window, 'confirm').mockReturnValue(true);
   fireEvent.click(screen.getByRole('button', {name: 'write tests 삭제'}));
+  expect(confirm).toHaveBeenCalledWith('"write tests" 할 일을 삭제할까요?');
   expect(screen.getByText('할 일을 추가하면 여기에 쌓인다.')).toBeInTheDocument();
+});
+
+test('keeps the todo when the delete confirmation is cancelled', () => {
+  const confirm = jest.spyOn(window, 'confirm').mockReturnValue(false);
+  render(<TodoCard />);
+  fireEvent.change(screen.getByLabelText('할 일 추가'), {target: {value: 'write tests'}});
+  fireEvent.click(screen.getByRole('button', {name: '추가'}));
+  fireEvent.click(screen.getByRole('button', {name: 'write tests 삭제'}));
+  expect(confirm).toHaveBeenCalledTimes(1);
+  expect(screen.getByText('write tests')).toBeInTheDocument();
 });
 
 test('focuses the new todo field on alt+t unless typing elsewhere', () => {

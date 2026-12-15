@@ -351,7 +351,11 @@ export default function TodoCard() {
                     className="icon-button"
                     type="button"
                     aria-label={t('todo.deleteAria', {text: item.text})}
-                    onClick={() => setItems(current => removeTodo(current, item.id))}
+                    onClick={() => {
+                      if (window.confirm(t('todo.deleteConfirm', {text: item.text}))) {
+                        setItems(current => removeTodo(current, item.id));
+                      }
+                    }}
                   >
                     <TrashIcon />
                   </button>
