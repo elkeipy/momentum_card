@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/momentum_card/static/css/main.2832621f.css",
-    "main.js": "/momentum_card/static/js/main.323d8f1b.js",
+    "main.js": "/momentum_card/static/js/main.ffecffb7.js",
     "index.html": "/momentum_card/index.html",
     "main.2832621f.css.map": "/momentum_card/static/css/main.2832621f.css.map",
-    "main.323d8f1b.js.map": "/momentum_card/static/js/main.323d8f1b.js.map"
+    "main.ffecffb7.js.map": "/momentum_card/static/js/main.ffecffb7.js.map"
   },
   "entrypoints": [
     "static/css/main.2832621f.css",
-    "static/js/main.323d8f1b.js"
+    "static/js/main.ffecffb7.js"
   ]
 }
